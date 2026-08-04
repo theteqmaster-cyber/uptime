@@ -5,6 +5,7 @@ import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
 import { StatsOverview } from '@/components/StatsOverview';
 import { ServiceCard } from '@/components/ServiceCard';
+import { SplashScreen } from '@/components/SplashScreen';
 import { MonitoredService, CheckResult } from '@/types/service';
 import { Sparkles } from 'lucide-react';
 
@@ -72,7 +73,7 @@ const INITIAL_SERVICES: MonitoredService[] = [
 ];
 
 const CACHE_KEY = 'uptime_services_cache_v1';
-const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes cache TTL
+const CACHE_TTL_MS = 2 * 60 * 1000;
 
 export default function Home() {
   const [services, setServices] = useState<MonitoredService[]>(INITIAL_SERVICES);
@@ -81,6 +82,7 @@ export default function Home() {
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [lastCheckedTime, setLastCheckedTime] = useState<string | null>(null);
   const [currentWallpaper, setCurrentWallpaper] = useState<string>('wp4.jpg');
+  const [showSplash, setShowSplash] = useState<boolean>(true);
 
   // Probe single service on-demand
   const checkSingleService = async (service: MonitoredService): Promise<MonitoredService> => {
@@ -195,6 +197,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative">
+      {/* Animated Intro Splash Screen */}
+      {showSplash && (
+        <SplashScreen
+          onComplete={() => setShowSplash(false)}
+          isDataReady={!isRefreshing}
+        />
+      )}
+
       {/* Dynamic Glopkit Wallpaper Background */}
       <div
         className="gk-wallpaper-bg"
@@ -269,7 +279,7 @@ export default function Home() {
             </section>
           </div>
 
-          {/* Suspended Footer for Mobile view (hidden on desktop where sidebar displays it) */}
+          {/* Suspended Footer for Mobile view */}
           <footer className="md:hidden pt-6 pb-2 text-left space-y-0.5">
             <p className="text-xs text-slate-200/90 font-medium tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               Prepared by the Teqmaster
