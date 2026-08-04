@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gk-bg-overlay: rgba(10, 8, 22, 0.55);
+  --gk-surface-card: rgba(22, 17, 43, 0.35);
+  --gk-surface-card-hover: rgba(35, 28, 66, 0.55);
+  --gk-border-subtle: rgba(255, 255, 255, 0.12);
+  --gk-border-highlight: rgba(167, 139, 250, 0.4);
+  --gk-shadow-purple: 0 16px 40px -10px rgba(124, 58, 237, 0.45);
+}
+
+body {
+  background-color: #0b0914;
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Full-Bleed Wallpaper Background with High Transparency Overlay */
+.gk-wallpaper-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url('/wallpapers/wp4.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.gk-wallpaper-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(15, 12, 30, 0.45) 0%, rgba(8, 6, 18, 0.75) 100%);
+  backdrop-filter: saturate(120%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ambient glow orbs over wallpaper */
+.gk-glow-orb-1 {
+  position: fixed;
+  top: -10%;
+  left: 15%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gk-glow-orb-2 {
+  position: fixed;
+  bottom: 5%;
+  right: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* High Transparency Glassmorphism Primitives */
+.gk-glass-panel {
+  background: var(--gk-surface-card);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--gk-border-subtle);
+  box-shadow: 0 10px 35px 0 rgba(0, 0, 0, 0.4);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gk-glass-panel:hover {
+  background: var(--gk-surface-card-hover);
+  border-color: var(--gk-border-highlight);
+  box-shadow: var(--gk-shadow-purple);
+  transform: translateY(-2px);
+}
+
+.gk-glass-sidebar {
+  background: rgba(14, 11, 28, 0.45);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Status Pulse Animations */
+@keyframes gk-pulse-emerald {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes gk-pulse-rose {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-pulse-emerald {
+  animation: gk-pulse-emerald 2s infinite;
+}
+
+.animate-pulse-rose {
+  animation: gk-pulse-rose 2s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(12, 10, 24, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.7);
+}
