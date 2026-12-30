@@ -61,18 +61,48 @@ const INITIAL_SERVICES: MonitoredService[] = [
     status: 'checking',
   },
   {
+    id: 'idevmight29k',
+    name: 'iDevMight29K Hub',
+    displayDomain: 'idevmight29k.vercel.app',
+    url: 'https://idevmight29k.vercel.app',
+    hostPlatform: 'Vercel',
+    description: 'M.P.A.S innovation foundation & engineering showcase hub.',
+    iconName: 'Code',
+    status: 'checking',
+  },
+  {
+    id: 'idevmight29kblog',
+    name: 'iDevMight29K Blog',
+    displayDomain: 'idevmight29kblog.vercel.app',
+    url: 'https://idevmight29kblog.vercel.app',
+    hostPlatform: 'Vercel',
+    description: 'Engineering journal covering Zwanane, Gateway, AI & security.',
+    iconName: 'FileText',
+    status: 'checking',
+  },
+  {
+    id: 'mphathisim',
+    name: 'MphathisiM Profile',
+    displayDomain: 'mphathisim.vercel.app',
+    url: 'https://mphathisim.vercel.app',
+    hostPlatform: 'Vercel',
+    description: 'Mphathisi Ndlovu Team Lead portfolio under iDevMight29K.',
+    iconName: 'Globe',
+    status: 'checking',
+  },
+  {
     id: 'notak',
     name: 'Notak',
     displayDomain: 'notak.mphathisi.com',
     url: 'https://notak.mphathisi.com',
-    hostPlatform: 'Vercel / Render',
-    description: 'Minimalist note taking and markdown document workspace.',
+    hostPlatform: 'Cloudflare Tunnel',
+    description: 'Private Gateway & Notak bridge endpoint.',
     iconName: 'Edit',
     status: 'checking',
   },
 ];
 
-const CACHE_KEY = 'uptime_services_cache_v1';
+const CACHE_KEY = 'uptime_services_cache_v2';
 const CACHE_TTL_MS = 2 * 60 * 1000;
 
 export default function Home() {
